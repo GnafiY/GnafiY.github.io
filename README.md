@@ -23,9 +23,10 @@ npm run server
 ## 首次上线前检查清单
 
 1. **检查文章与评论**：本地 `npm run server` 确认主页、`/notes/`、分类页、文章页、图片及字体（`FiraCode`）均正常。
-2. **配置 GitHub Pages 部署**：
-   - 若直接推送到 `GnafiY/GnafiY.github.io` 仓库的 `main` 分支：编辑 `.github/workflows/deploy.yml`，将 `deploy_key` + `external_repository` 改为 `github_token: ${{ secrets.GITHUB_TOKEN }}`。
-   - 若使用独立私有/公开源码仓：在仓库 Secrets 中配置 `PAGES_DEPLOY_KEY`（对应 `GnafiY.github.io` 的 Deploy Key）。
+2. **推送并切换 GitHub Pages 分支**：
+   - 将源码推送到 `GnafiY/GnafiY.github.io` 的 `main` 分支（如需保留旧历史或旧 `gh-pages` 文章，先在 GitHub 打 tag 或建 backup 分支）。
+   - Actions 会使用内置 `GITHUB_TOKEN` 自动构建并部署到 `gh-pages` 分支，无需配置任何 Deploy Key。
+   - 打开 `Settings → Pages`，将 **Source** 保持为 `Deploy from a branch`，分支切换为 **`gh-pages`**、目录 **`/ (root)`**。
 3. **写新文章**：
 
 ```bash

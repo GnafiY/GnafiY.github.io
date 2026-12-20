@@ -37,9 +37,7 @@ jobs:
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
-          # 如果本仓库就是 GnafiY/GnafiY.github.io，改用 github_token: ${{ secrets.GITHUB_TOKEN }} 并删掉 external_repository
-          deploy_key: ${{ secrets.PAGES_DEPLOY_KEY }}
-          external_repository: GnafiY/GnafiY.github.io
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           force_orphan: true
           publish_dir: ./public
