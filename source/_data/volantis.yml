@@ -1,0 +1,167 @@
+# Volantis 主题个性化覆盖配置（基于 hexo-theme-volantis 6.8.3）
+# Volantis 启动时会自动将本文件 merge 进默认主题配置，升级主题无需重改整份 _config.yml
+
+info:
+  theme_repo: https://github.com/volantis-x/hexo-theme-volantis
+
+navbar:
+  logo:
+    img:
+    icon:
+    title: 一方の笔记本
+  menu:
+    - name: 博客
+      icon: fa-solid fa-rss
+      url: /
+    - name: 随笔
+      icon: fa-solid fa-tags
+      url: /notes/
+    - name: 朋友
+      icon: fa-solid fa-link
+      url: /friends/
+    - name: 归档
+      icon: fa-solid fa-archive
+      url: /archives/
+    - name: 关于
+      icon: fa-solid fa-info-circle
+      url: /about/
+  search: What are you looking for?
+
+cover:
+  display:
+    home: true
+    archive: true
+    others: true
+  background: /static/images/cover1.webp
+  logo:
+  title: '一方の笔记本'
+  subtitle: 'The only source of knowledge is experience.'
+  search: What are you looking for?
+  features:
+    - name: 博客
+      icon: fa-solid fa-rss
+      url: /
+    - name: 随笔
+      icon: fa-solid fa-tags
+      url: /notes/
+    - name: 朋友
+      icon: fa-solid fa-link
+      url: /friends/
+    - name: 归档
+      icon: fa-solid fa-archive
+      url: /archives/
+    - name: 关于
+      icon: fa-solid fa-info-circle
+      url: /about/
+
+article:
+  body:
+    meta_library:
+      author:
+        avatar: https://avatars.githubusercontent.com/u/67990327?v=4
+        name: 一方
+        url: /about/
+
+comments:
+  service: giscus
+  giscus:
+    repo: "GnafiY/GnafiY.github.io"
+    repo-id: "R_kgDOIzo1bQ"
+    category: "General"
+    category-id: "DIC_kwDOIzo1bc4CVezk"
+    mapping: "url"
+    reactions-enabled: "1"
+    emit-metadata: "0"
+    lang: "zh-CN"
+
+sidebar:
+  position: right
+  for:
+    home: [blogger, category, tagcloud, webinfo]
+    index_blog: [blogger, category, tagcloud, webinfo]
+    post: [toc]
+
+site_footer:
+  copyright: '[Copyright © 2021–2026 _GnafiY](/)'
+
+plugins:
+  scrollreveal:
+    enable: true
+  parallax:
+    enable: true
+    position: fixed
+    shuffle: false
+    duration: 10000
+    fade: 500
+    images:
+      - /static/images/cover1.webp
+      # - /static/images/cover3.webp
+      # - /static/images/cover8.webp
+  aplayer:
+    enable: true
+    source: meting
+    server: netease
+    type: playlist
+    id: 7633879090
+    fixed: false
+    theme: '#EC1C24'
+    autoplay: false
+    order: list
+    loop: all
+    volume: 0.7
+    list_max_height: 320px
+    list_folded: true
+    autoHide: true
+  pjax:
+    enable: true
+    cover: true
+    timeout: 5000
+    cacheBust: false
+  darkmode:
+    enable: true
+  message:
+    enable: true
+
+rightmenus:
+  enable: true
+  order:
+    - plugins.navigation
+    - hr
+    - plugins.inputBox
+    - plugins.seletctText
+    - plugins.elementCheck
+    - plugins.elementImage
+    # - menus.link
+    - hr
+    - menus.darkMode
+    - plugins.articlePage
+    - music
+
+color_scheme:
+  common:
+    theme: '#EC1C24'
+    link: '#2092ec'
+    button: '#EC1C24'
+  light:
+    site_footer: '#fff'
+
+custom_css:
+  fontfamily:
+    codefont:
+      fontfamily: 'Fira'
+      url: /static/ttf/FiraCode-Regular.ttf
+      name: 'Fira'
+      weight: normal
+      style: normal
+    logofont:
+      fontfamily: '"Times New Roman", SimSun'
+      name:
+      url:
+      weight: normal
+      style: normal
+    bodyfont:
+      fontfamily: '"Times New Roman", SimSun'
+      name:
+      url:
+      weight: normal
+      style: normal

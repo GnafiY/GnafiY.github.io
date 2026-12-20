@@ -1,0 +1,39 @@
+- group: GalGame同好
+  description:  # 分组描述
+  items:
+    - title: 七海の参考書
+      author: 七海
+      avatar: https://shiraha.cn/favicon/me/2023.jpg
+      url: https://shiraha.cn/
+      keywords:
+        - ACGN
+        - Web
+      description: 哀吾生之须臾，羡长江之无穷
+    - title: matto's blog
+      author: matto
+      avatar: https://avatars.githubusercontent.com/u/54560462?v=4
+      url: https://www.matto.top/
+      keywords:
+        - ACGN
+        - Front-end
+      description: 天天摸鱼身体棒！
+
+- group: 同窗
+  description:
+  items:
+    - title: Schnap5idee
+      author: WYX
+      avatar: https://sayaka-4987.github.io/img/avatar_karen.jpg
+      url: https://sayaka-4987.github.io/
+      keywords:
+        - 我永远喜欢冬马和纱
+      description: 直到火焰把海水全部化为盐
+
+    - title: Zhenliang'Blog
+      author: Zhenliang
+      avatar: https://cdn.jsdelivr.net/gh/Zhenliang-G/Blog_img/tx.png
+      url: https://www.zlgan.top/
+      keywords:
+        - AI Security
+        - DeepFake
+      description: 就是秃不了的码农

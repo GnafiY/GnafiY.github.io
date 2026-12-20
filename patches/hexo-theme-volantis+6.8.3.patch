@@ -1,0 +1,69 @@
+diff --git a/node_modules/hexo-theme-volantis/layout/_meta/category.ejs b/node_modules/hexo-theme-volantis/layout/_meta/category.ejs
+index 490dbbf..bfd165f 100755
+--- a/node_modules/hexo-theme-volantis/layout/_meta/category.ejs
++++ b/node_modules/hexo-theme-volantis/layout/_meta/category.ejs
+@@ -1,4 +1,4 @@
+-<% if (post.categories && post.categories.length){ %>
++<% if (post.categories && post.categories.length && !post.categories.toArray().some(cat => cat.name === 'notes')){ %>
+   <% try { %>
+   <%# 在 _posts/ 外使用 categories 会报错  %>
+   <% const show_categories = list_categories(post.categories, {
+diff --git a/node_modules/hexo-theme-volantis/layout/_partial/post.ejs b/node_modules/hexo-theme-volantis/layout/_partial/post.ejs
+index 9032eae..eaaec11 100755
+--- a/node_modules/hexo-theme-volantis/layout/_partial/post.ejs
++++ b/node_modules/hexo-theme-volantis/layout/_partial/post.ejs
+@@ -8,7 +8,7 @@
+ const showPin = post.pin && (post.title || theme.article.preview.auto_title) && theme.article.preview.pin_icon;
+ 
+ // 计算是否显示分类：存在分类且数量大于0
+-const showCategories = post.categories && post.categories.length > 0;
++const showCategories = post.categories && post.categories.length > 0 && !post.categories.toArray().some(cat => cat.name === 'notes');
+ 
+ // 计算是否显示标签：存在标签且数量大于0
+ const showTags = post.tags && post.tags.length > 0;
+diff --git a/node_modules/hexo-theme-volantis/layout/_widget/category.ejs b/node_modules/hexo-theme-volantis/layout/_widget/category.ejs
+index d1eacae..a9d6dbe 100755
+--- a/node_modules/hexo-theme-volantis/layout/_widget/category.ejs
++++ b/node_modules/hexo-theme-volantis/layout/_widget/category.ejs
+@@ -5,10 +5,12 @@
+     <div class='content'>
+       <ul class="entry navigation">
+         <% site.categories.sort('path').each(function(category){ %>
+-          <li><a class="flat-box<%= category.parent ? ' child' : ''%>"
+-            title="<%- url_for(category.path) %>" href="<%- url_for(category.path) %>"
+-            active-action="action-<%= url_for(category.path).replace(/\/|%|\./g, "")?url_for(category.path).replace(/\/|%|\./g, ""):"home" %>"
+-            ><div class='name'><%- category.name %></div><div class='badge'>(<%- category.posts.length %>)</div></a></li>
++          <% if (category.name !== 'notes') { %>
++            <li><a class="flat-box<%= category.parent ? ' child' : ''%>"
++              title="<%- url_for(category.path) %>" href="<%- url_for(category.path) %>"
++              active-action="action-<%= url_for(category.path).replace(/\/|%|\./g, "")?url_for(category.path).replace(/\/|%|\./g, ""):"home" %>"
++              ><div class='name'><%- category.name %></div><div class='badge'>(<%- category.posts.length %>)</div></a></li>
++          <% } %>
+         <% }) %>
+       </ul>
+     </div>
+diff --git a/node_modules/hexo-theme-volantis/layout/category.ejs b/node_modules/hexo-theme-volantis/layout/category.ejs
+index 2dc0b60..c847545 100755
+--- a/node_modules/hexo-theme-volantis/layout/category.ejs
++++ b/node_modules/hexo-theme-volantis/layout/category.ejs
+@@ -15,12 +15,14 @@ if (!page.robots) {
+           <div class="all-cats">
+             <% if (site.categories.length){ %>
+               <% site.categories.sort('path').each(function(category){ %>
+-                <a class="<%= category.parent ? ' child' : ''%>" href="<%= url_for(category.path) %>">
+-                  <span><i class='fa-solid fa-folder-open fa-fw' aria-hidden="true"></i>&nbsp;&nbsp;<%= category.name %></span>
+-                  <span class="title">
+-                    (<%- category.posts.length %>)
+-                  </span>
+-                </a>
++                <% if (category.name !== 'notes') { %>
++                  <a class="<%= category.parent ? ' child' : ''%>" href="<%= url_for(category.path) %>">
++                    <span><i class='fa-solid fa-folder-open fa-fw' aria-hidden="true"></i>&nbsp;&nbsp;<%= category.name %></span>
++                    <span class="title">
++                      (<%- category.posts.length %>)
++                    </span>
++                  </a>
++                <% } %>
+               <% }) %>
+             <% } %>
+           </div>

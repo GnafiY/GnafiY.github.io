@@ -1,0 +1,12 @@
+# Hexo
+node_modules/
+public/
+db.json
+.deploy*/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

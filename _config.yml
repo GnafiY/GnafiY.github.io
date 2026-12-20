@@ -1,0 +1,126 @@
+# Hexo Configuration
+## Docs: https://hexo.io/docs/configuration.html
+
+# Site
+title: 一方の笔记本
+subtitle: 'The only source of knowledge is experience.'
+description: '一方的个人博客，记录计算机、数学学习笔记与生活随笔。'
+keywords:
+  - CS
+  - Math
+  - Blog
+author: 一方
+language: zh-CN
+timezone: 'Asia/Shanghai'
+
+# URL
+# 如果旧站使用的 permalink 格式不同，请按旧站调整（否则已有 Giscus 评论/外链可能会变）
+url: https://gnafiy.github.io
+permalink: :year/:month/:day/:title/
+permalink_defaults:
+pretty_urls:
+  trailing_index: true
+  trailing_html: true
+
+# Directory
+source_dir: source
+public_dir: public
+tag_dir: tags
+archive_dir: archives
+category_dir: categories
+code_dir: downloads/code
+i18n_dir: :lang
+skip_render:
+
+# Writing
+new_post_name: :title.md
+default_layout: post
+titlecase: false
+external_link:
+  enable: true
+  field: site
+  exclude: ''
+filename_case: 0
+render_drafts: false
+post_asset_folder: false
+relative_link: false
+future: true
+syntax_highlighter: highlight.js
+highlight:
+  line_number: true
+  auto_detect: false
+  tab_replace: ''
+  wrap: true
+  hljs: false
+prismjs:
+  preprocess: true
+  line_number: true
+  tab_replace: ''
+
+# Home page setting (已改用 hexo-generator-index2，请勿安装/启用 hexo-generator-index)
+index2_include_index: false
+index2_generator:
+  - layout: 'index'
+    path: ''
+    per_page: 10
+    order_by: -date
+    index: true
+    exclude:
+      - path _notes/
+
+  - layout: 'index'
+    path: 'notes'
+    per_page: 10
+    order_by: -date
+    index: false
+    include:
+      - path _notes/
+
+# Category & Tag
+default_category: uncategorized
+category_map:
+tag_map:
+
+# Metadata elements
+meta_generator: false
+
+# Date / Time format
+date_format: YYYY-MM-DD
+time_format: HH:mm:ss
+updated_option: 'date'
+
+# Pagination
+per_page: 10
+pagination_dir: page
+
+# Theme
+theme: volantis
+
+# Pandoc renderer (保留原始 LaTeX 给 MathJax，避免 marked 误转义 _ / * / \\)
+pandoc:
+  args:
+    - -f
+    - markdown-smart
+    - --math-method=mathjax
+    - --wrap=none
+    - --syntax-highlighting=none
+
+# Local search (hexo-generator-json-content)
+jsonContent:
+  meta: true
+  pages: true
+  posts:
+    title: true
+    date: true
+    path: true
+    text: true
+    raw: false
+    content: false
+    slug: false
+    updated: false
+    comments: false
+    link: false
+    permalink: false
+    excerpt: false
+    categories: false
+    tags: true

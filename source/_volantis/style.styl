@@ -1,0 +1,21 @@
+// 修正 fixed 背景图在 parallax.js 下可能被拉伸/偏移的问题
+.parallax-mirror
+  position: fixed !important
+  top: 0 !important
+  left: 0 !important
+  width: 100% !important
+  height: 100% !important
+  transform: none !important
+  filter: none !important
+  animation: none !important
+
+.parallax-mirror .parallax-slider
+  position: absolute !important
+  top: 0 !important
+  left: 0 !important
+  width: 100% !important
+  height: 100% !important
+  max-width: none !important
+  object-fit: cover !important
+  object-position: 75% center !important
+  transform: none !important

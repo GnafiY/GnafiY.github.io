@@ -1,0 +1,39 @@
+# 侧边栏组件覆盖配置（对应 hexo-theme-volantis 6.8.3 的 _data/widgets.yml）
+
+blogger:
+  avatar: https://avatars.githubusercontent.com/u/67990327?v=4
+  shape: circle
+  url: /about/
+  title: _GnafiY
+  subtitle: いつか共に笑った、懐かしい日々が、淋しげに、そっと背を押すから。
+  jinrishici: false
+  social:
+    - icon: fa-brands fa-google-scholar
+      url: https://scholar.google.com/citations?user=ox4ykukAAAAJ
+    - icon: fab fa-github
+      url: https://github.com/GnafiY
+    - icon: fa-solid fa-headphones-alt
+      url: https://music.163.com/#/user/home?id=410279445
+    - icon: fa-solid fa-envelope
+      url: mailto:gnafiy@qq.com
+
+music:
+  pjaxReload: false
+
+category:
+  header:
+    url: /categories/
+
+tagcloud:
+  header:
+    url: /tags/
+
+webinfo:
+  type:
+    runtime:
+      enable: true
+      data: '2021/09/23'
+    wordcount:
+      enable: false
+    visitcounter:
+      enable: false

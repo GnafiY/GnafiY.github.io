@@ -1,0 +1,45 @@
+name: Build and Deploy Blog
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Pandoc
+        run: |
+          PANDOC_VER="3.15"
+          curl -sL "https://github.com/jgm/pandoc/releases/download/${PANDOC_VER}/pandoc-${PANDOC_VER}-linux-amd64.tar.gz" | sudo tar -xz --strip-components=1 -C /usr/local
+          pandoc --version | head -n 1
+
+      - name: Install dependencies (applies patches via postinstall)
+        run: npm install
+
+      - name: Build site
+        run: npm run build
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          # 如果本仓库就是 GnafiY/GnafiY.github.io，改用 github_token: ${{ secrets.GITHUB_TOKEN }} 并删掉 external_repository
+          deploy_key: ${{ secrets.PAGES_DEPLOY_KEY }}
+          external_repository: GnafiY/GnafiY.github.io
+          publish_branch: gh-pages
+          force_orphan: true
+          publish_dir: ./public
