@@ -1,6 +1,6 @@
 # 一方の笔记本
 
-已将原 `source` 正文仓库与 `volantis-GnafiY` 主题修改合并为单个 Hexo 站点仓库，使用上游 `hexo-theme-volantis@6.8.3`。
+基于上游 `hexo-theme-volantis@6.8.3`构建。
 
 ## 目录说明
 
@@ -32,7 +32,3 @@ npm run server
 ```bash
 npx hexo new "文章标题"
 ```
-
-## 清理说明
-
-相比原 `source/`（97MB），已移除经确认均有 `.webp` 替代且无引用的冗余原图（`interspeech2024/png/`、`cover1~8.png`、`author.png`），以及 `auto-update.sh`，并修复了 `网站建设与维护纪实.md` 中 `/img/problem20210928.png` 的路径错误。原三个仓库均未改动，可保留作备份。
